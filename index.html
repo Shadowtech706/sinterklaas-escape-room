@@ -110,13 +110,98 @@
         
         <div id="screen-papa-chess" class="screen">
             <h1>PAPA'S TAAK 1 - Schaakpuzzel</h1>
-            <p>Los deze schaakpuzzel op. Mate in 2.</p>
-            <p>Wat is de eerste zet?</p>
+            <p><strong>Mate in 2:</strong> Wit speelt en zet schaakmat in twee zetten.</p>
+            <p><em>Board situatie:</em></p>
+            <pre style="color:#999;font-size:12px;">8 ♜ · ♛ · ♚ ♝ ♞ ♜
+7 ♟ ♟ · ♟ ♟ ♟ ♟ ♟
+6 · · · · · · · ·
+5 · · · · ♙ · · ·
+4 · · · ♘ · · · ·
+3 · · · · · · · ·
+2 ♙ ♙ ♙ · ♙ ♙ ♙ ♙
+1 ♖ ♘ ♗ ♕ ♔ ♗ ♘ ♖
+  a b c d e f g h</pre>
             
-            <input type="text" id="chess-answer" placeholder="Voer je antwoord in (bijv. Qh5)">
-            <button onclick="checkChessAnswer()">CONTROLEER</button>
+            <p><strong>Wat is de eerste zet van Wit?</strong> (bijv: Qh5)</p>
+            <input type="text" id="chess-answer" placeholder="Voer je antwoord in (bijv. Qh5)" style="padding:8px;width:100%;margin:10px 0;font-size:16px;">
+            <button onclick="checkChessAnswer()" style="width:100%;">CONTROLEER</button>
             
-            <button onclick="goToScreen('screen-role-select')">TERUG</button>
+            <button onclick="goToScreen('screen-papa-math')" style="width:100%;margin-top:10px;">VOLGENDE TAAK</button>
+            <button onclick="goToScreen('screen-role-select')" style="width:100%;margin-top:10px;background:#666;">TERUG</button>
+        </div>
+        
+        <div id="screen-papa-math" class="screen">
+            <h1>PAPA'S TAAK 2 - Wiskundeprobleem</h1>
+            <p><strong>Magisch Vierkant:</strong></p>
+            <pre style="color:#ccc;font-size:16px;text-align:center;margin:20px 0;">2  7  6
+9  5  1
+4  3  8</pre>
+            <p><strong>Vraag:</strong> Wat is de magische constante? (Tel alle getallen in een rij of kolom)</p>
+            <input type="number" id="math-answer" placeholder="Voer het getal in" style="padding:8px;width:100%;margin:10px 0;font-size:16px;">
+            <button onclick="checkMathAnswer()" style="width:100%;">CONTROLEER</button>
+            
+            <button onclick="goToScreen('screen-papa-chess')" style="width:100%;margin-top:10px;background:#666;">TERUG</button>
+        </div>
+        
+        <div id="screen-mama-psychology" class="screen">
+            <h1>MAMA'S TAAK 1 - Psychologiepuzzel</h1>
+            <p><strong>Gedragsanalyse:</strong></p>
+            <p>PERSOON 1: Altruïstisch → Krijgt CADEAUS<br>
+            PERSOON 2: Egoïstisch → Krijgt STRAF<br>
+            PERSOON 3: Onzeker → Krijgt TWIJFEL</p>
+            
+            <p><strong>Jouw gedrag is "voorzichtig". Wat krijg je?</strong></p>
+            <button onclick="checkPsychologyAnswer('7')" style="width:100%;margin:5px 0;">B) ZORG - Code: 7</button>
+            <button onclick="checkPsychologyAnswer('2')" style="width:100%;margin:5px 0;">A) BEGRIP - Code: 2</button>
+            <button onclick="checkPsychologyAnswer('4')" style="width:100%;margin:5px 0;">C) RESPECT - Code: 4</button>
+            <button onclick="checkPsychologyAnswer('9')" style="width:100%;margin:5px 0;">D) LEIDING - Code: 9</button>
+            
+            <button onclick="goToScreen('screen-role-select')" style="width:100%;margin-top:10px;background:#666;">TERUG</button>
+        </div>
+        
+        <div id="screen-mama-cooking" class="screen">
+            <h1>MAMA'S TAAK 2 - Kookpuzzel</h1>
+            <p><strong>Sinterklaasmaaltijd Ingrediënten:</strong></p>
+            <p>• Speculaas: 12 stuks<br>
+            • Chocoladeletters: 3 × 4 stuks<br>
+            • Mandarijnen: 20 stuks<br>
+            • Boeken: 2 stuks</p>
+            
+            <p><strong>Vraag:</strong> Hoeveel TOTALE ITEMS zijn dit?</p>
+            <input type="number" id="cooking-answer" placeholder="Voer het totale aantal in" style="padding:8px;width:100%;margin:10px 0;font-size:16px;">
+            <button onclick="checkCookingAnswer()" style="width:100%;">CONTROLEER</button>
+            
+            <button onclick="goToScreen('screen-mama-psychology')" style="width:100%;margin-top:10px;background:#666;">TERUG</button>
+        </div>
+        
+        <div id="screen-finale" class="screen">
+            <h1>FINALE - DE CODE INVOEREN</h1>
+            <p><strong>Papa's ciffers:</strong> <span id="papa-digits" style="color:#cc0000;font-size:20px;">? ?</span></p>
+            <p><strong>Mama's ciffers:</strong> <span id="mama-digits" style="color:#cc0000;font-size:20px;">? ?</span></p>
+            
+            <p style="margin-top:30px;"><strong>Combineer alle 4 cijfers en voer de code in:</strong></p>
+            <input type="text" id="final-code" placeholder="Voer de 4-cijferige code in" maxlength="4" style="padding:10px;width:100%;margin:10px 0;font-size:20px;text-align:center;letter-spacing:5px;">
+            <button onclick="checkFinalCode()" style="width:100%;font-size:16px;">CODE INVOEREN</button>
+            
+            <button onclick="goToScreen('screen-role-select')" style="width:100%;margin-top:10px;background:#666;">TERUG</button>
+        </div>
+        
+        <div id="screen-victory" class="screen">
+            <h1 style="color:#0f0;">VERDICHT GESLOTEN ✓</h1>
+            <h2 style="color:#0f0;margin-bottom:30px;">JULLIE ZIJN ONSCHULDIG BEVONDEN</h2>
+            
+            <p><strong style="color:#0f0;font-size:18px;">ZAAK GESLOTEN ✓</strong></p>
+            
+            <p style="margin-top:30px;">Geachte verdachten,</p>
+            <p>Na grondig onderzoek heeft Sinterklaas vastgesteld dat jullie beide VOLLEDIG ONSCHULDIG zijn.</p>
+            <p>Jullie hebben bewezen dat jullie samen complex problemen kunnen oplossen en goed kunnen communiceren.</p>
+            
+            <p style="margin-top:30px;font-style:italic;">"Ik ben onder de indruk. Jullie verdienen beide cadeaus op 5 december."<br>
+            — Sinterklaas</p>
+            
+            <p style="margin-top:30px;color:#999;font-size:12px;">De code om me uit mijn opslagplaats te bevrijden was: <span id="victory-code" style="color:#cc0000;font-weight:bold;"></span></p>
+            
+            <button onclick="resetGame()" style="width:100%;margin-top:30px;">SPEL OPNIEUW STARTEN</button>
         </div>
     </div>
     
@@ -146,8 +231,140 @@
             }
         }
         
+        // Game state
+        const gameState = {
+            currentScreen: 'screen-intro',
+            currentRole: null,
+            papa: { chessCompleted: false, chessDigit: null, mathCompleted: false, mathDigit: null },
+            mama: { psychologyCompleted: false, psychologyDigit: null, cookingCompleted: false, cookingDigit: null },
+            gameCompleted: false
+        };
+        
+        // Load state from localStorage
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('sinterklaasGameState');
+            if (saved) {
+                Object.assign(gameState, JSON.parse(saved));
+                goToScreen(gameState.currentScreen, false);
+            }
+        });
+        
+        function saveGameState() {
+            localStorage.setItem('sinterklaasGameState', JSON.stringify(gameState));
+        }
+        
+        function goToScreen(screenId, save = true) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const screen = document.getElementById(screenId);
+            if (screen) {
+                screen.classList.add('active');
+                gameState.currentScreen = screenId;
+                window.scrollTo(0, 0);
+                if (save) saveGameState();
+            }
+        }
+        
+        function selectRole(role) {
+            gameState.currentRole = role;
+            if (role === 'papa') {
+                goToScreen('screen-papa-chess');
+            } else {
+                goToScreen('screen-mama-psychology');
+            }
+        }
+        
+        // PAPA - Schaak
+        function checkChessAnswer() {
+            const input = document.getElementById('chess-answer').value.trim().toUpperCase();
+            if (input === 'QH5') {
+                gameState.papa.chessCompleted = true;
+                gameState.papa.chessDigit = 5;
+                alert('✓ CORRECT! Je hebt cijfer 5 gevonden!\n\nPapa nu VOLTOOID.\nLaat Mama nu haar puzzels oplossen.');
+                goToScreen('screen-role-select');
+            } else {
+                alert('✗ Niet correct. Probeer opnieuw!');
+            }
+            saveGameState();
+        }
+        
+        // PAPA - Wiskunde
+        function checkMathAnswer() {
+            const input = parseInt(document.getElementById('math-answer').value);
+            if (input === 15) {
+                gameState.papa.mathCompleted = true;
+                gameState.papa.mathDigit = 1;
+                alert('✓ CORRECT! Je hebt cijfer 1 gevonden!\n\nPapa nu VOLLEDIG KLAAR.\n\nPapa cijfers: 5 1');
+                checkIfBothComplete();
+            } else {
+                alert('✗ Niet correct. Probeer opnieuw!');
+            }
+            saveGameState();
+        }
+        
+        // MAMA - Psychology
+        function checkPsychologyAnswer(code) {
+            if (code === '7') {
+                gameState.mama.psychologyCompleted = true;
+                gameState.mama.psychologyDigit = 7;
+                alert('✓ CORRECT! Je hebt cijfer 7 gevonden!\n\nMama nu naar volgende puzzel.');
+                goToScreen('screen-mama-cooking');
+            } else {
+                alert('✗ Niet correct. Probeer opnieuw!');
+            }
+            saveGameState();
+        }
+        
+        // MAMA - Koken
+        function checkCookingAnswer() {
+            const input = parseInt(document.getElementById('cooking-answer').value);
+            // 12 + 12 + 20 + 2 = 46
+            if (input === 46) {
+                gameState.mama.cookingCompleted = true;
+                gameState.mama.cookingDigit = 4;
+                alert('✓ CORRECT! Je hebt cijfer 4 gevonden!\n\nMama nu VOLLEDIG KLAAR.\n\nMama cijfers: 7 4');
+                checkIfBothComplete();
+            } else {
+                alert('✗ Niet correct. Probeer opnieuw!');
+            }
+            saveGameState();
+        }
+        
+        function checkIfBothComplete() {
+            const papaDone = gameState.papa.chessCompleted && gameState.papa.mathCompleted;
+            const mamaDone = gameState.mama.psychologyCompleted && gameState.mama.cookingCompleted;
+            
+            if (papaDone && mamaDone) {
+                setTimeout(() => {
+                    goToScreen('screen-finale');
+                }, 500);
+            } else {
+                goToScreen('screen-role-select');
+            }
+        }
+        
+        // Final code check
+        function checkFinalCode() {
+            const papaDone = gameState.papa.chessCompleted && gameState.papa.mathCompleted;
+            const mamaDone = gameState.mama.psychologyCompleted && gameState.mama.cookingCompleted;
+            
+            // Show digits
+            document.getElementById('papa-digits').textContent = gameState.papa.chessDigit + '' + gameState.papa.mathDigit;
+            document.getElementById('mama-digits').textContent = gameState.mama.psychologyDigit + '' + gameState.mama.cookingDigit;
+            
+            const input = document.getElementById('final-code').value.trim();
+            if (input === '5174') {
+                gameState.gameCompleted = true;
+                document.getElementById('victory-code').textContent = '5174';
+                saveGameState();
+                goToScreen('screen-victory');
+            } else {
+                alert('✗ Dit is niet de juiste code.\n\nPapa: ' + gameState.papa.chessDigit + gameState.papa.mathDigit + '\nMama: ' + gameState.mama.psychologyDigit + gameState.mama.cookingDigit);
+            }
+        }
+        
         function resetGame() {
-            if (confirm('Wil je het spel opnieuw starten?')) {
+            if (confirm('Wil je het spel echt opnieuw starten?')) {
+                localStorage.removeItem('sinterklaasGameState');
                 location.reload();
             }
         }
