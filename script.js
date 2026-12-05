@@ -602,39 +602,38 @@ document.head.appendChild(style);
 // ============================================================================
 
 function resetGame() {
-    if (confirm('Wil je het spel echt opnieuw starten? Al je voortgang gaat verloren.')) {
-        localStorage.removeItem('sinterklaasGameState');
-        
-        // Reset game state
-        gameState.currentScreen = 'screen-intro';
-        gameState.progress = 0;
-        gameState.task1Completed = false;
-        gameState.task2Completed = false;
-        gameState.task3Completed = false;
-        gameState.task2Solution = null;
-        gameState.hints.task1 = [];
-        gameState.task1Role = null;  // Reset rollen!
-        gameState.task2Role = null;  // Reset rollen!
+    // Direct resetten zonder confirm
+    localStorage.removeItem('sinterklaasGameState');
+    
+    // Reset game state
+    gameState.currentScreen = 'screen-intro';
+    gameState.progress = 0;
+    gameState.task1Completed = false;
+    gameState.task2Completed = false;
+    gameState.task3Completed = false;
+    gameState.task2Solution = null;
+    gameState.hints.task1 = [];
+    gameState.task1Role = null;  // Reset rollen!
+    gameState.task2Role = null;  // Reset rollen!
 
-        // Wis alle inputs
-        document.querySelectorAll('.text-input').forEach(input => {
-            input.value = '';
-        });
-        document.querySelectorAll('.dropdown').forEach(select => {
-            select.value = '';
-        });
-        document.querySelectorAll('.feedback').forEach(fb => {
-            fb.classList.remove('show', 'success', 'error');
-            fb.textContent = '';
-        });
+    // Wis alle inputs
+    document.querySelectorAll('.text-input').forEach(input => {
+        input.value = '';
+    });
+    document.querySelectorAll('.dropdown').forEach(select => {
+        select.value = '';
+    });
+    document.querySelectorAll('.feedback').forEach(fb => {
+        fb.classList.remove('show', 'success', 'error');
+        fb.textContent = '';
+    });
 
-        // Reset rolverdeling knoppen
-        updateTask1RoleButtons();
-        updateTask2RoleButtons();
+    // Reset rolverdeling knoppen
+    updateTask1RoleButtons();
+    updateTask2RoleButtons();
 
-        goToScreen('screen-intro', false);
-        updateProgressBar();
-    }
+    goToScreen('screen-intro', false);
+    updateProgressBar();
 }
 
 // ============================================================================
