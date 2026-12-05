@@ -102,9 +102,51 @@ input:focus { outline: none; border-color: #cc0000; }
 </body>
 <script>
 const gameState = {currentScreen: 'screen-intro', currentRole: null, papa: {chessCompleted: false, chessDigit: null, mathCompleted: false, mathDigit: null}, mama: {psychologyCompleted: false, psychologyDigit: null, cookingCompleted: false, cookingDigit: null}, gameCompleted: false};
-window.addEventListener('load', () => { const s = localStorage.getItem('sinterklaasGameState'); if(s) {Object.assign(gameState, JSON.parse(s)); goToScreen(gameState.currentScreen, false);}});
-function saveGameState() {localStorage.setItem('sinterklaasGameState', JSON.stringify(gameState));}
-function goToScreen(id, save=true) {document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); const e=document.getElementById(id); if(e){e.classList.add('active'); gameState.currentScreen=id; window.scrollTo(0,0); if(save)saveGameState();}}
+
+window.addEventListener('load', () => { 
+  try {
+    const s = localStorage.getItem('sinterklaasGameState'); 
+    if(s) {
+      const saved = JSON.parse(s);
+      Object.assign(gameState, saved);
+      if(document.getElementById(gameState.currentScreen)) {
+        goToScreen(gameState.currentScreen, false);
+      } else {
+        goToScreen('screen-intro', false);
+      }
+    } else {
+      goToScreen('screen-intro', false);
+    }
+  } catch(e) {
+    console.error('Error loading game state:', e);
+    localStorage.removeItem('sinterklaasGameState');
+    goToScreen('screen-intro', false);
+  }
+});
+
+function saveGameState() {
+  try {
+    localStorage.setItem('sinterklaasGameState', JSON.stringify(gameState));
+  } catch(e) {
+    console.error('Error saving game state:', e);
+  }
+}
+
+function goToScreen(id, save=true) {
+  try {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const e = document.getElementById(id);
+    if(e) {
+      e.classList.add('active');
+      gameState.currentScreen = id;
+      window.scrollTo(0, 0);
+      if(save) saveGameState();
+    }
+  } catch(e) {
+    console.error('Error in goToScreen:', e);
+  }
+}
+
 function selectRole(r) {gameState.currentRole=r; goToScreen(r==='papa' ? 'screen-papa-chess' : 'screen-mama-psychology');}
 function checkChessAnswer() {if(document.getElementById('chess-answer').value.toUpperCase()==='QH5') {gameState.papa.chessCompleted=true; gameState.papa.chessDigit=5; alert('✓ Correct! Cijfer: 5'); goToScreen('screen-papa-math');} else alert('✗ Fout!'); saveGameState();}
 function checkMathAnswer() {if(parseInt(document.getElementById('math-answer').value)===15) {gameState.papa.mathCompleted=true; gameState.papa.mathDigit=1; alert('✓ Correct! Cijfer: 1'); checkIfBothComplete();} else alert('✗ Fout!'); saveGameState();}
