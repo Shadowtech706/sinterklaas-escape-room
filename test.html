@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #333;
+            color: white;
+            font-family: Arial;
+        }
+        
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: #222;
+            border-bottom: 2px solid red;
+            z-index: 1000;
+        }
+        
+        .container {
+            margin-top: 80px;
+            padding: 20px;
+        }
+        
+        .screen {
+            display: none;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        button:hover {
+            background: darkred;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress">Progress bar hier</div>
+    
+    <div class="container">
+        <div id="screen-1" class="screen active">
+            <h1>SCHERM 1</h1>
+            <p>Dit is scherm 1</p>
+            <button onclick="goToScreen('screen-2')">GA NAAR SCHERM 2</button>
+        </div>
+        
+        <div id="screen-2" class="screen">
+            <h1>SCHERM 2</h1>
+            <p>Dit is scherm 2</p>
+            <button onclick="goToScreen('screen-1')">GA TERUG</button>
+        </div>
+    </div>
+    
+    <script>
+        function goToScreen(screenId) {
+            console.log('goToScreen called with:', screenId);
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+    </script>
+</body>
+</html>

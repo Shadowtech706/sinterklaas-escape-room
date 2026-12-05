@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOSSIER 06/12 – DE ZAAK VAN DE VERDACHTE OUDERS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #1a1a2e;
+            color: #d4c8b8;
+            min-height: 100vh;
+        }
+        
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: #222;
+            border-bottom: 2px solid #8b0000;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            margin-top: 80px;
+        }
+        
+        .screen {
+            display: none;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        h1 {
+            color: #cc0000;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        p {
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+        
+        button {
+            background: #cc0000;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        
+        button:hover {
+            background: #8b0000;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-container">
+        Progress: 0 / 4
+    </div>
+    
+    <div class="container">
+        <div id="screen-intro" class="screen active">
+            <h1>DOSSIER 06/12</h1>
+            <p>DE ZAAK VAN DE VERDACHTE OUDERS</p>
+            <p>Jullie zijn uitgekozen voor een geheim onderzoek van Sinterklaas.</p>
+            
+            <button onclick="goToScreen('screen-briefing')">DOSSIER OPENEN</button>
+            <button onclick="resetGame()">SPEL OPNIEUW STARTEN</button>
+        </div>
+        
+        <div id="screen-briefing" class="screen">
+            <h1>GEHEIM ONDERZOEK</h1>
+            <p>Sinterklaas heeft jullie verdachte gedrag opgemerkt.</p>
+            <p>Om jullie onschuld te bewijzen, moeten jullie samen deze moeilijke opdrachten oplossen.</p>
+            
+            <button onclick="goToScreen('screen-role-select')">VOLGENDE</button>
+            <button onclick="goToScreen('screen-intro')">TERUG</button>
+        </div>
+        
+        <div id="screen-role-select" class="screen">
+            <h1>ROLKEUZE</h1>
+            <p>Wie ben jij?</p>
+            
+            <button onclick="selectRole('papa')" style="display: block; width: 100%; margin: 10px 0;">👨 PAPA</button>
+            <button onclick="selectRole('mama')" style="display: block; width: 100%; margin: 10px 0;">👩 MAMA</button>
+            
+            <button onclick="goToScreen('screen-briefing')" style="display: block; width: 100%; margin-top: 30px;">TERUG</button>
+        </div>
+        
+        <div id="screen-papa-chess" class="screen">
+            <h1>PAPA'S TAAK 1 - Schaakpuzzel</h1>
+            <p>Los deze schaakpuzzel op. Mate in 2.</p>
+            <p>Wat is de eerste zet?</p>
+            
+            <input type="text" id="chess-answer" placeholder="Voer je antwoord in (bijv. Qh5)">
+            <button onclick="checkChessAnswer()">CONTROLEER</button>
+            
+            <button onclick="goToScreen('screen-role-select')">TERUG</button>
+        </div>
+    </div>
+    
+    <script>
+        function goToScreen(screenId) {
+            console.log('goToScreen:', screenId);
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+        
+        function selectRole(role) {
+            console.log('selectRole:', role);
+            if (role === 'papa') {
+                goToScreen('screen-papa-chess');
+            } else {
+                alert('Mama puzzels nog niet klaar');
+            }
+        }
+        
+        function checkChessAnswer() {
+            const answer = document.getElementById('chess-answer').value.trim().toUpperCase();
+            if (answer === 'QH5') {
+                alert('✓ Correct! Je hebt het eerste cijfer gevonden: 5');
+                goToScreen('screen-role-select');
+            } else {
+                alert('✗ Niet correct. Probeer opnieuw!');
+            }
+        }
+        
+        function resetGame() {
+            if (confirm('Wil je het spel opnieuw starten?')) {
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
