@@ -50,67 +50,60 @@
 
         <!-- SCHERM 2: Briefing -->
         <div id="screen-briefing" class="screen">
-            <div class="dossier-header small">
-                <h2>ONDERZOEKSVERSLAG</h2>
+            <div class="seal"></div>
+            <div class="dossier-header">
+                <h1>GEHEIM ONDERZOEK</h1>
+                <p class="subtitle">Fase 1: Voorbereiding</p>
             </div>
 
             <div class="dossier-content">
                 <p class="official-text">
-                    <strong>Wat is er aan de hand:</strong> Sinterklaas denkt dat jullie iets verdachts hebben gedaan in december.
+                    Geachte verdachten,
                 </p>
-
                 <p class="official-text">
-                    Volgens het onderzoek hebben jullie:
+                    Sinterklaas heeft jullie verdachte gedrag opgemerkt. Om jullie onschuld te bewijzen, moeten jullie samen deze moeilijke opdrachten oplossen.
                 </p>
-
-                <ul class="accusations">
-                    <li>Veel te veel speculaas gegeten</li>
-                    <li>Vreemde pakjes voor Cedric verstopt</li>
-                    <li>Sinterklaas niet geholpen met zijn werk</li>
-                    <li>Verdachte kerstdingen gedaan</li>
-                </ul>
-
                 <p class="official-text">
-                    <strong>Wat jullie moeten doen:</strong> Los drie puzzels op om te bewijzen dat jullie onschuldig zijn.
+                    <strong>Belangrijk:</strong> Elk van jullie krijgt unieke puzzels. Jullie zullen samen 2 cijfers per persoon moeten vinden. Die 4 cijfers vormen uiteindelijk de code om Sinterklaas te bevrijden.
                 </p>
-
+                <p class="official-text small-text" style="margin-top: 20px;">
+                    <em>Externe hulp wordt beschouwd als fraude. De Sint heeft geen budget voorzien voor consultants.</em>
+                </p>
                 <p class="official-text small-text">
-                    De moeilijkheid is bepaald door iemand die heel veel van puzzels afweet (dat ben eigenlijk ik).
+                    <em>Klachten over de moeilijkheidsgraad worden niet behandeld.</em>
                 </p>
             </div>
 
             <div class="button-group">
-                <button class="btn btn-primary" onclick="goToScreen('screen-task1-setup')">
-                    NAAR OPDRACHT 1
+                <button class="btn btn-primary" onclick="goToScreen('screen-role-select')">
+                    VOLGENDE
+                </button>
+                <button class="btn btn-secondary" onclick="goToScreen('screen-intro')">
+                    TERUG
                 </button>
             </div>
         </div>
 
-        <!-- SCHERM 3: Opdracht 1 Setup (Rolverdeling) -->
-        <div id="screen-task1-setup" class="screen">
-            <div class="dossier-header small">
-                <h2>OPDRACHT 1: DE GEHEIME CODE</h2>
+        <!-- SCHERM 3: Rolkeuze -->
+        <div id="screen-role-select" class="screen">
+            <div class="seal"></div>
+            <div class="dossier-header">
+                <h1>ROLKEUZE</h1>
+                <p class="subtitle">Wie ben jij?</p>
             </div>
 
             <div class="dossier-content">
                 <p class="official-text">
-                    Voor deze puzzel werken jullie samen. De ene ziet het geheime bericht, de ander weet hoe je het kunt lezen.
-                </p>
-                <p class="official-text">
-                    Bepaal wie wat ziet en klik hieronder.
+                    Kies jouw rol. Deze keuze bepaalt welke puzzels je moet oplossen.
                 </p>
             </div>
 
-            <div class="feedback" id="task1-role-feedback"></div>
-
-            <div class="role-selection">
-                <button class="btn btn-role" id="btn-task1-role-a" onclick="selectTask1Role('A')">
-                    <span class="role-title">IK BEN SPELER A</span>
-                    <span class="role-desc">Ik zie het geheime bericht</span>
+            <div class="role-select-buttons">
+                <button class="btn btn-primary btn-large" onclick="selectRole('papa')">
+                    👨 PAPA
                 </button>
-                <button class="btn btn-role" id="btn-task1-role-b" onclick="selectTask1Role('B')">
-                    <span class="role-title">IK BEN SPELER B</span>
-                    <span class="role-desc">Ik weet hoe je het kunt lezen</span>
+                <button class="btn btn-primary btn-large" onclick="selectRole('mama')">
+                    👩 MAMA
                 </button>
             </div>
 
@@ -121,502 +114,295 @@
             </div>
         </div>
 
-        <!-- SCHERM 4A: Opdracht 1 - Speler A -->
-        <div id="screen-task1-a" class="screen">
-            <div class="dossier-header small">
-                <h2>OPDRACHT 1 - SPELER A</h2>
-                <p class="role-indicator">🔒 Jij ziet het versleutelde bericht</p>
-            </div>
-
-            <div class="dossier-content">
-                <p class="official-text">
-                    Dit is het bericht dat Sinterklaas onderschept heeft:
-                </p>
-
-                <div class="encrypted-message">
-                    JD YHUGHU QDDU GH URGH NOXLV
-                </div>
-
-                <p class="official-text small-text">
-                    Speler B weet hoe je dit kunt lezen. Vertel elkaar wat je weet.
-                </p>
-            </div>
-
-            <div class="button-group">
-                <button class="btn btn-secondary" onclick="goToScreen('screen-task1-setup')">
-                    TERUG
-                </button>
-            </div>
-        </div>
-
-        <!-- SCHERM 4B: Opdracht 1 - Speler B -->
-        <div id="screen-task1-b" class="screen">
-            <div class="dossier-header small">
-                <h2>OPDRACHT 1 - SPELER B</h2>
-                <p class="role-indicator">🔑 Jij ziet hoe je het ontcijfert</p>
-            </div>
-
-            <div class="dossier-content">
-                <p class="official-text">
-                    Dit is hoe je het bericht kunt lezen:
-                </p>
-
-                <div class="cipher-key">
-                    <p><strong>Elke letter is verschoven. Het geheim: 3 plaatsen terug in het alfabet.</strong></p>
-                    <p class="small-text">Als je alle letters 3 plaatsen terugtelt, krijg je de echte boodschap.</p>
-                </div>
-
-                <p class="official-text small-text">
-                    Vertel Speler A hoe het werkt. Samen kunnen jullie de boodschap lezen.
-                </p>
-            </div>
-
-            <div class="button-group">
-                <button class="btn btn-primary" onclick="goToScreen('screen-task1-solve')">
-                    BEIDE SPELERS KLAAR
-                </button>
-                <button class="btn btn-secondary" onclick="goToScreen('screen-task1-a')">
-                    TERUG
-                </button>
-            </div>
-        </div>
-
-        <!-- SCHERM 5: Opdracht 1 - Oplossen -->
-        <div id="screen-task1-solve" class="screen">
-            <div class="dossier-header small">
-                <h2>OPDRACHT 1: INVOEREN VAN DE CODE</h2>
-            </div>
-
-            <div class="dossier-content">
-                <p class="official-text">
-                    Wat is de boodschap? Voer het antwoord in:
-                </p>
-
-                <div class="input-group">
-                    <input type="text" id="task1-answer" class="text-input" placeholder="Voer je antwoord hier in..." 
-                           onkeypress="if(event.key==='Enter') checkTask1Answer()">
-                    <button class="btn btn-primary" onclick="checkTask1Answer()">
-                        CONTROLEER
-                    </button>
-                </div>
-
-                <div id="task1-feedback" class="feedback"></div>
-
-                <div id="task1-hints" class="hints-container">
-                    <button class="btn btn-hint" onclick="showTask1Hint(1)">
-                        💡 HINT 1
-                    </button>
-                    <button class="btn btn-hint" onclick="showTask1Hint(2)">
-                        💡 HINT 2
-                    </button>
-                </div>
-            </div>
-
-            <div class="button-group">
-                <button class="btn btn-secondary" onclick="goToScreen('screen-task1-b')">
-                    TERUG
-                </button>
-            </div>
-        </div>
-
-        <!-- SCHERM 6: Opdracht 2 Setup -->
-        <div id="screen-task2-setup" class="screen">
-            <div class="dossier-header small">
-                <h2>OPDRACHT 2: DE LOGISCHE PUZZEL</h2>
-            </div>
-
-            <div class="dossier-content">
-                <p class="official-text">
-                    Voor deze puzzel werken jullie weer samen. Elke speler ziet andere aanwijzingen.
-                </p>
-                <p class="official-text">
-                    Bepaal wie wat ziet en klik hieronder.
-                </p>
-            </div>
-
-            <div class="feedback" id="task2-role-feedback"></div>
-
-            <div class="role-selection">
-                <button class="btn btn-role" id="btn-task2-role-a" onclick="selectTask2Role('A')">
-                    <span class="role-title">IK BEN SPELER A</span>
-                    <span class="role-desc">Ik zie bepaalde aanwijzingen</span>
-                </button>
-                <button class="btn btn-role" id="btn-task2-role-b" onclick="selectTask2Role('B')">
-                    <span class="role-title">IK BEN SPELER B</span>
-                    <span class="role-desc">Ik zie andere aanwijzingen</span>
-                </button>
-            </div>
-
-            <div class="button-group">
-                <button class="btn btn-secondary" onclick="goToScreen('screen-task1-solve')">
-                    TERUG
-                </button>
-            </div>
-        </div>
-
-        <!-- SCHERM 7A: Opdracht 2 - Speler A -->
-        <div id="screen-task2-a" class="screen">
-            <div class="dossier-header small">
-                <h2>OPDRACHT 2 - SPELER A</h2>
-                <p class="role-indicator">📋 Jouw aanwijzingen</p>
-            </div>
-
-            <div class="dossier-content">
-                <p class="official-text">
-                    <strong>Vier hulppieten brachten vier verschillende leveringen op vier verschillende tijdstippen.</strong>
-                </p>
-
-                <div class="clues-box">
-                    <h3>JOUW AANWIJZINGEN:</h3>
-                    <ol class="clues-list">
-                        <li>Piet was als eerste.</li>
-                        <li>Noor bracht het boek.</li>
-                        <li>Klaas bracht de mandarijn.</li>
-                        <li>Boek = code 4</li>
-                        <li>Mandarijn = code 7</li>
-                    </ol>
-                </div>
-
-                <p class="official-text small-text">
-                    Speler B heeft andere aanwijzingen. Vertel elkaar wat je weet en los de puzzel samen op.
-                </p>
-            </div>
-
-            <div class="button-group">
-                <button class="btn btn-primary" onclick="goToScreen('screen-task2-b')">
-                    NAAR SPELER B
-                </button>
-                <button class="btn btn-secondary" onclick="goToScreen('screen-task2-setup')">
-                    TERUG
-                </button>
-            </div>
-        </div>
-
-        <!-- SCHERM 7B: Opdracht 2 - Speler B -->
-        <div id="screen-task2-b" class="screen">
-            <div class="dossier-header small">
-                <h2>OPDRACHT 2 - SPELER B</h2>
-                <p class="role-indicator">📋 Jouw aanwijzingen</p>
-            </div>
-
-            <div class="dossier-content">
-                <p class="official-text">
-                    <strong>Vier hulppieten brachten vier verschillende leveringen op vier verschillende tijdstippen.</strong>
-                </p>
-
-                <div class="clues-box">
-                    <h3>JOUW AANWIJZINGEN:</h3>
-                    <ol class="clues-list">
-                        <li>Mina was om 19:30.</li>
-                        <li>Chocolade kwam voor het boek.</li>
-                        <li>Noor kwam voor Klaas.</li>
-                        <li>Chocolade = code 2</li>
-                        <li>Speculaas = code 9</li>
-                    </ol>
-                </div>
-
-                <p class="official-text small-text">
-                    Combineer jullie aanwijzingen en los de puzzel op.
-                </p>
-            </div>
-
-            <div class="button-group">
-                <button class="btn btn-primary" onclick="goToScreen('screen-task2-solve')">
-                    BEIDE SPELERS KLAAR
-                </button>
-                <button class="btn btn-secondary" onclick="goToScreen('screen-task2-a')">
-                    TERUG
-                </button>
-            </div>
-        </div>
-
-        <!-- SCHERM 8: Opdracht 2 - Oplossen -->
-        <div id="screen-task2-solve" class="screen">
-            <div class="dossier-header small">
-                <h2>OPDRACHT 2: LOS DE PUZZEL OP</h2>
-            </div>
-
-            <div class="dossier-content">
-                <p class="official-text">
-                    Vul de tabel in. Wat was het juiste moment en de juiste levering voor ieder persoon?
-                </p>
-
-                <table class="puzzle-table">
-                    <thead>
-                        <tr>
-                            <th>Hulppiet</th>
-                            <th>Tijdstip</th>
-                            <th>Levering</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Piet</td>
-                            <td>
-                                <select class="dropdown" id="piet-time">
-                                    <option value="">-- Kies tijdstip --</option>
-                                    <option value="18:00">18:00</option>
-                                    <option value="18:30">18:30</option>
-                                    <option value="19:00">19:00</option>
-                                    <option value="19:30">19:30</option>
-                                </select>
-                            </td>
-                            <td>
-                                <select class="dropdown" id="piet-item">
-                                    <option value="">-- Kies levering --</option>
-                                    <option value="chocolade">Chocolade</option>
-                                    <option value="boek">Boek</option>
-                                    <option value="mandarijn">Mandarijn</option>
-                                    <option value="speculaas">Speculaas</option>
-                                </select>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Noor</td>
-                            <td>
-                                <select class="dropdown" id="noor-time">
-                                    <option value="">-- Kies tijdstip --</option>
-                                    <option value="18:00">18:00</option>
-                                    <option value="18:30">18:30</option>
-                                    <option value="19:00">19:00</option>
-                                    <option value="19:30">19:30</option>
-                                </select>
-                            </td>
-                            <td>
-                                <select class="dropdown" id="noor-item">
-                                    <option value="">-- Kies levering --</option>
-                                    <option value="chocolade">Chocolade</option>
-                                    <option value="boek">Boek</option>
-                                    <option value="mandarijn">Mandarijn</option>
-                                    <option value="speculaas">Speculaas</option>
-                                </select>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Klaas</td>
-                            <td>
-                                <select class="dropdown" id="klaas-time">
-                                    <option value="">-- Kies tijdstip --</option>
-                                    <option value="18:00">18:00</option>
-                                    <option value="18:30">18:30</option>
-                                    <option value="19:00">19:00</option>
-                                    <option value="19:30">19:30</option>
-                                </select>
-                            </td>
-                            <td>
-                                <select class="dropdown" id="klaas-item">
-                                    <option value="">-- Kies levering --</option>
-                                    <option value="chocolade">Chocolade</option>
-                                    <option value="boek">Boek</option>
-                                    <option value="mandarijn">Mandarijn</option>
-                                    <option value="speculaas">Speculaas</option>
-                                </select>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Mina</td>
-                            <td>
-                                <select class="dropdown" id="mina-time">
-                                    <option value="">-- Kies tijdstip --</option>
-                                    <option value="18:00">18:00</option>
-                                    <option value="18:30">18:30</option>
-                                    <option value="19:00">19:00</option>
-                                    <option value="19:30">19:30</option>
-                                </select>
-                            </td>
-                            <td>
-                                <select class="dropdown" id="mina-item">
-                                    <option value="">-- Kies levering --</option>
-                                    <option value="chocolade">Chocolade</option>
-                                    <option value="boek">Boek</option>
-                                    <option value="mandarijn">Mandarijn</option>
-                                    <option value="speculaas">Speculaas</option>
-                                </select>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <div id="task2-feedback" class="feedback"></div>
-
-                <button class="btn btn-primary" onclick="checkTask2Answer()">
-                    CONTROLEER OPLOSSING
-                </button>
-            </div>
-
-            <div class="button-group">
-                <button class="btn btn-secondary" onclick="goToScreen('screen-task2-b')">
-                    TERUG
-                </button>
-            </div>
-        </div>
-
-        <!-- SCHERM 9: Opdracht 3 -->
-        <div id="screen-task3" class="screen">
-            <div class="dossier-header small">
-                <h2>OPDRACHT 3: DE RODE KLUIS</h2>
-            </div>
-
-            <div class="dossier-content">
-                <p class="official-text">
-                    Nu heb je alle informatie. Wat is de code van de kluis?
-                </p>
-
-                <p class="official-text">
-                    Dit is hoe je de code vindt:
-                </p>
-                <ol class="instructions">
-                    <li>Zet de vier leveringen op volgorde van tijd (vroeg naar laat).</li>
-                    <li>Schrijf de code van elke levering op.</li>
-                    <li>Die codes geven je samen de kluis-code.</li>
-                </ol>
-
-                <p class="official-text small-text">
-                    Codes: Chocolade = 2 | Boek = 4 | Mandarijn = 7 | Speculaas = 9
-                </p>
-
-                <div class="vault-container">
-                    <div class="vault">
-                        <div class="vault-wheel" id="wheel-1">
-                            <div class="wheel-label">0</div>
-                            <div class="wheel-pointer">▼</div>
-                        </div>
-                        <div class="vault-wheel" id="wheel-2">
-                            <div class="wheel-label">0</div>
-                            <div class="wheel-pointer">▼</div>
-                        </div>
-                        <div class="vault-wheel" id="wheel-3">
-                            <div class="wheel-label">0</div>
-                            <div class="wheel-pointer">▼</div>
-                        </div>
-                        <div class="vault-wheel" id="wheel-4">
-                            <div class="wheel-label">0</div>
-                            <div class="wheel-pointer">▼</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="input-group">
-                    <input type="text" id="vault-code-input" class="text-input vault-input" 
-                           placeholder="Voer viercijferige code in..."
-                           inputmode="numeric" maxlength="4">
-                </div>
-
-                <button class="btn btn-primary" onclick="checkVaultCode()">
-                    OPEN DE KLUIS
-                </button>
-
-                <div id="vault-feedback" class="feedback"></div>
-            </div>
-
-            <div class="button-group">
-                <button class="btn btn-secondary" onclick="goToScreen('screen-task2-solve')">
-                    TERUG
-                </button>
-            </div>
-        </div>
-
-        <!-- SCHERM 10: OPERATIE - HET LAATSTE DOCUMENT (Nieuwe Finale) -->
-        <div id="screen-final-location" class="screen">
-            <div class="seal-large"></div>
-            
+        <!-- SCHERM 4A: Papa - Opdracht 1 (Schaak) -->
+        <div id="screen-papa-chess" class="screen">
+            <div class="seal"></div>
             <div class="dossier-header">
-                <h2>OPERATIE: HET LAATSTE DOCUMENT</h2>
+                <h1>PAPA'S TAAK 1</h1>
+                <p class="subtitle">Schaakpuzzel</p>
             </div>
 
             <div class="dossier-content">
                 <p class="official-text">
-                    <strong>Jullie zijn onschuldig verklaard!</strong>
+                    Papa, je eerste taak is een schaakpuzzel op te lossen. Dit is een klassieke "Mate in 2" puzzel.
                 </p>
-
                 <p class="official-text">
-                    Sinterklaas heeft de fysieke bewijzen voorzichtig verborgen. Dit is waar jullie het volledige onderzoeksdossier kunnen vinden:
-                </p>
-
-                <div class="location-box">
-                    <p class="official-text small-text">
-                        <em>Dit is jullie laatste aanwijzing...</em>
-                    </p>
-
-                    <div id="final-location-reveal" class="final-location-reveal">
-                        <p class="reveal-text">📍 <strong id="location-hint"></strong></p>
-                    </div>
-                </div>
-
-                <p class="official-text small-text">
-                    <em>Veel sterkte bij zoeken!</em><br>
-                    <strong>Sinterklaas</strong>
-                </p>
-
-                <p class="official-text small-text">
-                    <strong>P.S.</strong> <em>Dit is je enige aanwijzing. Zoek goed!</em>
+                    <strong>Situatie:</strong><br>
+                    Wit speelt en zet schaakmat in twee zetten. Wat is de eerste zet?
                 </p>
             </div>
 
+            <div class="puzzle-container">
+                <div class="chess-board">
+                    <div class="chess-info">
+                        <p><strong>Chessboard situatie:</strong></p>
+                        <p style="font-family: monospace; font-size: 12px; margin: 10px 0;">
+                            8 ♜ · ♛ · ♚ ♝ ♞ ♜<br>
+                            7 ♟ ♟ · ♟ ♟ ♟ ♟ ♟<br>
+                            6 · · · · · · · ·<br>
+                            5 · · · · ♙ · · ·<br>
+                            4 · · · ♘ · · · ·<br>
+                            3 · · · · · · · ·<br>
+                            2 ♙ ♙ ♙ · ♙ ♙ ♙ ♙<br>
+                            1 ♖ ♘ ♗ ♕ ♔ ♗ ♘ ♖<br>
+                            &nbsp;&nbsp;a b c d e f g h
+                        </p>
+                        <p style="margin-top: 15px;"><small>Wat is de juiste eerste zet? (Bijvoorbeeld: Nf3, e4, etc.)</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="chess-answer" placeholder="Voer je antwoord in (bijv. Nf3)" maxlength="10">
+                <button class="btn btn-primary" onclick="checkChessAnswer()">CONTROLEER</button>
+            </div>
+
+            <div id="chess-feedback" class="feedback" style="display: none;"></div>
+
+            <div class="hints-section">
+                <button class="btn btn-hint" onclick="showChessHint(1)">💡 HINT 1</button>
+                <button class="btn btn-hint" onclick="showChessHint(2)">💡 HINT 2</button>
+            </div>
+
             <div class="button-group">
-                <button class="btn btn-primary" onclick="resetGame()">
-                    SPEL OPNIEUW STARTEN
+                <button class="btn btn-secondary" onclick="goToScreen('screen-role-select')">
+                    TERUG
                 </button>
             </div>
         </div>
 
-        <!-- SCHERM 11: Eindscherm (Reserve) -->
+        <!-- SCHERM 4B: Papa - Opdracht 2 (Wiskunde) -->
+        <div id="screen-papa-math" class="screen">
+            <div class="seal"></div>
+            <div class="dossier-header">
+                <h1>PAPA'S TAAK 2</h1>
+                <p class="subtitle">Wiskundeprobleem</p>
+            </div>
+
+            <div class="dossier-content">
+                <p class="official-text">
+                    Papa, je tweede taak is een moeilijk wiskundeprobleem. Los dit op om het tweede cijfer te vinden.
+                </p>
+            </div>
+
+            <div class="puzzle-container">
+                <div class="math-problem">
+                    <p class="official-text" style="margin: 20px 0;">
+                        <strong>Probleem:</strong><br><br>
+                        In een magisch vierkant van 3×3 zijn alle rijen, kolommen en diagonalen opgeteld gelijk aan hetzelfde getal (de "magische constante").
+                    </p>
+                    <div style="font-family: monospace; font-size: 16px; margin: 20px 0; text-align: center;">
+                        2  &nbsp;  7  &nbsp;  6<br>
+                        9  &nbsp;  5  &nbsp;  1<br>
+                        4  &nbsp;  3  &nbsp;  8
+                    </div>
+                    <p class="official-text" style="margin: 20px 0;">
+                        <strong>Vraag:</strong> Wat is de magische constante?<br>
+                        (Optellen van alle getallen in een rij, kolom of diagonaal)
+                    </p>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <input type="number" id="math-answer" placeholder="Voer het getal in" min="0" max="99">
+                <button class="btn btn-primary" onclick="checkMathAnswer()">CONTROLEER</button>
+            </div>
+
+            <div id="math-feedback" class="feedback" style="display: none;"></div>
+
+            <div class="hints-section">
+                <button class="btn btn-hint" onclick="showMathHint(1)">💡 HINT 1</button>
+                <button class="btn btn-hint" onclick="showMathHint(2)">💡 HINT 2</button>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="goToScreen('screen-papa-chess')">
+                    TERUG
+                </button>
+            </div>
+        </div>
+
+        <!-- SCHERM 5A: Mama - Opdracht 1 (Psychology) -->
+        <div id="screen-mama-psychology" class="screen">
+            <div class="seal"></div>
+            <div class="dossier-header">
+                <h1>MAMA'S TAAK 1</h1>
+                <p class="subtitle">Psychologie Puzzel</p>
+            </div>
+
+            <div class="dossier-content">
+                <p class="official-text">
+                    Mama, je eerste taak is een psychologiepuzzel. Welke optie klopt?
+                </p>
+            </div>
+
+            <div class="puzzle-container">
+                <div class="psychology-problem">
+                    <p class="official-text" style="margin: 20px 0;">
+                        <strong>Probleem:</strong><br><br>
+                        In een onderzoek heeft Sinterklaas gedragsmotieven geanalyseerd.
+                        Het patroon is als volgt:
+                    </p>
+                    <p style="font-family: monospace; font-size: 14px; text-align: center; margin: 20px 0;">
+                        PERSOON 1: Altruïstisch → Krijgt CADEAUS<br>
+                        PERSOON 2: Egoïstisch → Krijgt STRAF<br>
+                        PERSOON 3: Onzeker → Krijgt TWIJFEL
+                    </p>
+                    <p class="official-text" style="margin: 20px 0;">
+                        <strong>Vraag:</strong> Jouw gedrag is "voorzichtig". Wat krijg je?<br><br>
+                        A) BEGRIP (code: 2)<br>
+                        B) ZORG (code: 7)<br>
+                        C) RESPECT (code: 4)<br>
+                        D) LEIDING (code: 9)
+                    </p>
+                </div>
+            </div>
+
+            <div class="option-buttons">
+                <button class="btn btn-option" onclick="checkPsychologyAnswer('7')">B) ZORG - 7</button>
+                <button class="btn btn-option" onclick="checkPsychologyAnswer('2')">A) BEGRIP - 2</button>
+                <button class="btn btn-option" onclick="checkPsychologyAnswer('4')">C) RESPECT - 4</button>
+                <button class="btn btn-option" onclick="checkPsychologyAnswer('9')">D) LEIDING - 9</button>
+            </div>
+
+            <div id="psychology-feedback" class="feedback" style="display: none;"></div>
+
+            <div class="hints-section">
+                <button class="btn btn-hint" onclick="showPsychologyHint(1)">💡 HINT 1</button>
+                <button class="btn btn-hint" onclick="showPsychologyHint(2)">💡 HINT 2</button>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="goToScreen('screen-role-select')">
+                    TERUG
+                </button>
+            </div>
+        </div>
+
+        <!-- SCHERM 5B: Mama - Opdracht 2 (Koken) -->
+        <div id="screen-mama-cooking" class="screen">
+            <div class="seal"></div>
+            <div class="dossier-header">
+                <h1>MAMA'S TAAK 2</h1>
+                <p class="subtitle">Kookpuzzel</p>
+            </div>
+
+            <div class="dossier-content">
+                <p class="official-text">
+                    Mama, je tweede taak is een kookpuzzel. Los dit op om het tweede cijfer te vinden.
+                </p>
+            </div>
+
+            <div class="puzzle-container">
+                <div class="cooking-problem">
+                    <p class="official-text" style="margin: 20px 0;">
+                        <strong>Probleem:</strong><br><br>
+                        Je maakt een Sinterklaasmaaltijd. Je hebt deze ingrediënten nodig:
+                    </p>
+                    <p style="font-family: monospace; font-size: 14px; margin: 20px 0;">
+                        • Speculaas: 12 stuks<br>
+                        • Chocoladeletters: 3 × 4 stuks<br>
+                        • Mandarijnen: 20 stuks<br>
+                        • Boeken (leuk om te lezen): 2 stuks
+                    </p>
+                    <p class="official-text" style="margin: 20px 0;">
+                        <strong>Vraag:</strong> Hoeveel TOTALE ITEMS zijn dit? Dat getal is je cijfer.
+                    </p>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <input type="number" id="cooking-answer" placeholder="Voer het totale aantal in" min="0" max="99">
+                <button class="btn btn-primary" onclick="checkCookingAnswer()">CONTROLEER</button>
+            </div>
+
+            <div id="cooking-feedback" class="feedback" style="display: none;"></div>
+
+            <div class="hints-section">
+                <button class="btn btn-hint" onclick="showCookingHint(1)">💡 HINT 1</button>
+                <button class="btn btn-hint" onclick="showCookingHint(2)">💡 HINT 2</button>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="goToScreen('screen-mama-psychology')">
+                    TERUG
+                </button>
+            </div>
+        </div>
+
+        <!-- SCHERM 6: Finale - Code Invoeren -->
         <div id="screen-finale" class="screen">
-            <div class="seal-large"></div>
-            
+            <div class="seal"></div>
             <div class="dossier-header">
-                <h2>EINDVONNIS</h2>
+                <h1>FINALE CONTROLE</h1>
+                <p class="subtitle">De Geheime Code</p>
             </div>
 
             <div class="dossier-content">
-                <p class="official-text verdict-title">
-                    <strong>HOOFDVERDACHTE: SINTERKLAAS</strong>
+                <p class="official-text">
+                    Jullie hebben beide puzzels opgelost. Nu is het moment van de waarheid.
                 </p>
+                <p class="official-text" style="margin-top: 20px;">
+                    <strong>Papa's cijfers:</strong> <span id="papa-digits" style="color: #d63c3c; font-weight: bold;">? ?</span><br>
+                    <strong>Mama's cijfers:</strong> <span id="mama-digits" style="color: #d63c3c; font-weight: bold;">? ?</span>
+                </p>
+                <p class="official-text" style="margin-top: 20px;">
+                    Combineer alle 4 cijfers om de uiteindelijke code in te voeren.
+                </p>
+            </div>
 
-                <div class="verdict-box">
-                    <h3>BESCHULDIGINGEN:</h3>
-                    <ul>
-                        <li>Jaarlijkse distributie van snoepgoed zonder vergunning</li>
-                        <li>Verdachte nachtelijke activiteiten rond 5 december</li>
-                        <li>Onverklaarbare hoeveelheden speculaas in bezit</li>
-                        <li>Systematisch binnendringen van woningen via schoorstenen</li>
-                        <li>Geheime communicatie met georganiseerde groepen hulppieten</li>
-                    </ul>
-                </div>
+            <div class="input-group">
+                <input type="text" id="final-code" placeholder="Voer de 4-cijferige code in" maxlength="4" inputmode="numeric">
+                <button class="btn btn-primary" onclick="checkFinalCode()">Code INVOEREN</button>
+            </div>
 
-                <div class="verdict-conclusion">
-                    <p class="official-text">
-                        <strong>VOORLOPIG ONDERZOEK:</strong> Alle bewijzen wijzen in dezelfde richting. De echte Sinterklaas is vogelvrij verklaard.
-                    </p>
+            <div id="finale-feedback" class="feedback" style="display: none;"></div>
 
-                    <p class="official-text">
-                        <strong>VERDICT OVER DE VERDACHTEN:</strong> VRIJGESPROKEN
-                    </p>
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="goToScreen('screen-papa-math')">
+                    TERUG
+                </button>
+            </div>
+        </div>
 
-                    <p class="official-text">
-                        Na grondige analyse van alle ingediende bewijzen moet geconcludeerd worden dat jullie onschuldig zijn aan alle aanklachten. Integendeel – jullie hebben buitengewone speurzin en logische redeneerkracht getoond.
-                    </p>
+        <!-- SCHERM 7: Eindscherm - Succes -->
+        <div id="screen-victory" class="screen">
+            <div class="seal"></div>
+            <div class="dossier-header">
+                <h1>VERDICHT GESLOTEN</h1>
+                <p class="subtitle">JULLIE ZIJN ONSCHULDIG BEVONDEN</p>
+            </div>
 
-                    <p class="official-text verdict-closing">
-                        <em>Met vriendelijke groeten,</em><br>
-                        <strong>Sinterklaas</strong><br>
-                        <em>Kantoor Sint</em>
-                    </p>
-
-                    <p class="official-text small-text">
-                        <strong>P.S.</strong> <em>Cedric heeft hier uiteraard niets mee te maken. Vermoedelijk.</em>
-                    </p>
-                </div>
+            <div class="dossier-content">
+                <p class="official-text" style="font-size: 18px; color: #d63c3c; text-align: center;">
+                    ✓ ZAAK GESLOTEN
+                </p>
+                <p class="official-text" style="margin-top: 30px;">
+                    Geachte verdachten,
+                </p>
+                <p class="official-text">
+                    Na grondig onderzoek heeft Sinterklaas vastgesteld dat jullie beide VOLLEDIG ONSCHULDIG zijn.
+                </p>
+                <p class="official-text" style="margin-top: 20px;">
+                    Jullie hebben bewezen dat jullie samen complex problemen kunnen oplossen en goed kunnen communiceren. Dit zijn waardevolle kwaliteiten.
+                </p>
+                <p class="official-text" style="margin-top: 20px; font-style: italic;">
+                    "Ik ben onder de indruk. Jullie verdienen beide cadeaus op 5 december."<br>
+                    — Sinterklaas
+                </p>
+                <p class="official-text small-text" style="margin-top: 30px;">
+                    De code om me uit mijn opslagplaats te bevrijden was: <span id="victory-code" style="font-weight: bold; color: #d63c3c;"></span>
+                </p>
             </div>
 
             <div class="button-group">
-                <button class="btn btn-primary" onclick="resetGame()">
+                <button class="btn btn-secondary" onclick="resetGame()">
                     SPEL OPNIEUW STARTEN
                 </button>
             </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script_new.js"></script>
 </body>
 </html>
