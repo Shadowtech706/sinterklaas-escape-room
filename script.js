@@ -134,7 +134,7 @@ function selectTask1Role(role) {
     // Check of ANDERE rol al gekozen is
     if (gameState.task1Role !== null && gameState.task1Role !== role) {
         // Andere rol is al gekozen - deze speler moet die rol nemen
-        const otherRole = gameState.task1Role === 'A' ? 'B' : 'A';
+        const correctRole = gameState.task1Role === 'A' ? 'B' : 'A';
         
         // Toon foutmelding
         const feedback = document.getElementById('task1-role-feedback');
@@ -145,7 +145,7 @@ function selectTask1Role(role) {
             feedback.style.marginBottom = '20px';
             feedback.style.backgroundColor = 'rgba(255, 107, 107, 0.1)';
             feedback.style.border = '2px solid #ff6b6b';
-            feedback.textContent = `❌ Rol ${role} is al gekozen! Je MOET Rol ${otherRole} nemen.`;
+            feedback.textContent = `❌ FOUT! Rol ${gameState.task1Role} is al gekozen! Jij moet Rol ${correctRole} nemen.`;
             
             // Verberg na 3 seconden
             setTimeout(() => {
@@ -278,7 +278,7 @@ function selectTask2Role(role) {
     // Check of ANDERE rol al gekozen is
     if (gameState.task2Role !== null && gameState.task2Role !== role) {
         // Andere rol is al gekozen - deze speler moet die rol nemen
-        const otherRole = gameState.task2Role === 'A' ? 'B' : 'A';
+        const correctRole = gameState.task2Role === 'A' ? 'B' : 'A';
         
         // Toon foutmelding
         const feedback = document.getElementById('task2-role-feedback');
@@ -289,7 +289,7 @@ function selectTask2Role(role) {
             feedback.style.marginBottom = '20px';
             feedback.style.backgroundColor = 'rgba(255, 107, 107, 0.1)';
             feedback.style.border = '2px solid #ff6b6b';
-            feedback.textContent = `❌ Rol ${role} is al gekozen! Je MOET Rol ${otherRole} nemen.`;
+            feedback.textContent = `❌ FOUT! Rol ${gameState.task2Role} is al gekozen! Jij moet Rol ${correctRole} nemen.`;
             
             // Verberg na 3 seconden
             setTimeout(() => {
