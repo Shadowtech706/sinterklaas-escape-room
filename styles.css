@@ -40,6 +40,9 @@ body {
     border-bottom: 2px solid #8b0000;
     z-index: 1000;
     backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
 .progress-bar {
@@ -48,7 +51,7 @@ body {
     border: 1px solid #8b0000;
     border-radius: 4px;
     overflow: hidden;
-    margin-bottom: 8px;
+    flex: 1;
 }
 
 .progress-fill {
@@ -61,9 +64,33 @@ body {
 
 .progress-text {
     font-size: 12px;
-    text-align: right;
+    text-align: left;
     color: #8b0000;
     font-weight: bold;
+    display: inline-block;
+    flex: 1;
+}
+
+.reset-btn {
+    background: rgba(139, 0, 0, 0.3);
+    color: #ff6b6b;
+    border: 1px solid #8b0000;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+    background: rgba(139, 0, 0, 0.6);
+    color: #ff9999;
+    box-shadow: 0 0 8px rgba(139, 0, 0, 0.5);
+}
+
+.reset-btn:active {
+    transform: scale(0.95);
 }
 
 /* SCHERMEN */
