@@ -1,0 +1,93 @@
+🔐 SINTERKLAAS ESCAPE ROOM - SNELLE TEST CHECKLIST
+==================================================
+
+VOORBEREIDING
+[ ] Zorg dat je 2 personen hebt (of test beide rollen)
+[ ] Open: index.html in browser
+[ ] Zorg dat F12 (console) kan worden geopend
+[ ] Test op desktop EN mobiel
+
+---
+
+SCHERM 1: INTRO (5%)
+[ ] Zegel zichtbaar met animatie
+[ ] Voortgangsbalk: "Start (5%)"
+[ ] Klik "DOSSIER OPENEN"
+
+SCHERM 2: BRIEFING (10%)
+[ ] Tekst leesbaar
+[ ] Voortgangsbalk: "Briefing"
+[ ] Humor aanwezig
+[ ] Klik "NAAR OPDRACHT 1"
+
+SCHERM 3A: OPDRACHT 1 SPELER A
+[ ] Ziet cryptogram: JD YHUGHU QDDU GH URGH NOXLV
+[ ] Knop: "GEEF HET SCHERM DOOR"
+[ ] Klik door naar Speler B
+
+SCHERM 3B: OPDRACHT 1 SPELER B
+[ ] Ziet ontcijferingsleutel
+[ ] Tekst: "Drie plaatsen teruggaan"
+[ ] GEEN cryptogram zichtbaar
+[ ] Klik "BEIDE SPELERS KLAAR"
+
+SCHERM 4: ANTWOORD INVOEREN
+[ ] Input veld aanwezig
+[ ] TEST FOUT: Voer "fout" in → Foutmelding
+[ ] TEST JUIST: Voer "ga verder naar de rode kluis" in
+[ ] Juist antwoord → Succes + doorgang naar Task 2
+
+SCHERM 5A: OPDRACHT 2 SPELER A
+[ ] Ziet 5 aanwijzingen (onder andere: Piet 18:00, Noor boek, etc.)
+[ ] GEEN antwoordtabel zichtbaar
+[ ] Klik "GEEF HET SCHERM DOOR"
+
+SCHERM 5B: OPDRACHT 2 SPELER B
+[ ] Ziet 5 ANDERE aanwijzingen (onder andere: Mina 19:30, etc.)
+[ ] Klik "BEIDEN KLAAR"
+
+SCHERM 6: INVULTABEL
+[ ] 4 rijen (Piet, Noor, Klaas, Mina)
+[ ] Kolommen: Tijdstip + Levering
+[ ] Vul in juiste antwoorden:
+   Piet  → 18:00 & Chocolade
+   Noor  → 18:30 & Boek
+   Klaas → 19:00 & Mandarijn
+   Mina  → 19:30 & Speculaas
+[ ] Klik "CONTROLEER"
+[ ] Juist → Success + doorgang naar Task 3
+
+SCHERM 7: KLUIS CODE
+[ ] Input veld (4 cijfers)
+[ ] TEST FOUT: Voer "1234" in → Shake + foutmelding
+[ ] TEST JUIST: Voer "2479" in
+[ ] Juist → Kluis animatie + doorgang naar finale
+
+SCHERM 8: FINALE (100%)
+[ ] Titel: "OPERATIE: HET LAATSTE DOCUMENT"
+[ ] Zichtbaar: "De kist van bloemen" (grote reveal)
+[ ] P.S. van Cedric
+[ ] Voortgang: 100%
+✅ SPEL VOLTOOID!
+
+---
+
+BONUS CHECKS
+[ ] Voortgangsbalk update bij alle transities
+[ ] Knop "SPEL OPNIEUW STARTEN" wist alles
+[ ] Geen console errors (F12)
+[ ] Werkt offline
+[ ] Responsive op mobiel (360px - 1920px)
+[ ] Animaties smooth
+[ ] Nederlandse teksten correct
+
+---
+
+FINALE LOCATIE (AANPASBAAR!)
+Huidig: "De kist van bloemen"
+Te wijzigen in: script.js regel 2
+  const FINAL_LOCATION = "Je eigen verstopplaats";
+
+---
+
+🎉 ALLES GETEST? Je bent klaar om het spel aan je ouders te geven!

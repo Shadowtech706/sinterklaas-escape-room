@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Setup</title></head>
+<body>
+<script>
+const gameState = {
+    currentScreen: 'screen-task3',
+    progress: 95,
+    task1Completed: true,
+    task2Completed: true,
+    task3Completed: false,
+    task2Solution: {
+        piet: { time: '18:00', item: 'chocolade' },
+        noor: { time: '18:30', item: 'boek' },
+        klaas: { time: '19:00', item: 'mandarijn' },
+        mina: { time: '19:30', item: 'speculaas' }
+    },
+    hints: { task1: [] }
+};
+localStorage.setItem('sinterklaasGameState', JSON.stringify(gameState));
+console.log('State set for Puzzle 3 testing');
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Test Helper</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a2e;
+            color: #fff;
+        }
+        h1 {
+            color: #dc143c;
+        }
+        button {
+            background: #dc143c;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background: #c41230;
+        }
+        #status {
+            margin: 20px 0;
+            padding: 15px;
+            background: #0f3460;
+            border-left: 4px solid #dc143c;
+        }
+        .success {
+            color: #00ff00;
+        }
+        .error {
+            color: #ff6b6b;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔐 QA Test Helper</h1>
+    <p>Automatische testscripts voor het Sinterklaas Escape Room</p>
+    
+    <div id="status">
+        <strong>Status:</strong> Klaar
+    </div>
+    
+    <h2>Stap 1: Open de Escape Room</h2>
+    <button onclick="openGame()">Open in nieuw tabje</button>
+    
+    <h2>Stap 2: Test Scripts (voer uit in Console van het Spel)</h2>
+    <button onclick="copyScript('task1')">Kopieer: Opdracht 1 Test</button>
+    <button onclick="copyScript('task2')">Kopieer: Opdracht 2 Test</button>
+    <button onclick="copyScript('task3')">Kopieer: Opdracht 3 Test</button>
+    <button onclick="copyScript('reset')">Kopieer: Reset Spel</button>
+    
+    <h2>Test Procedures</h2>
+    <ol>
+        <li>Klik "Open in nieuw tabje"</li>
+        <li>Open Developer Console (F12)</li>
+        <li>Kopieer test script en plak in console</li>
+        <li>Voer uit (Enter)</li>
+        <li>Controleer resultaat</li>
+    </ol>
+
+    <script>
+        const scripts = {
+            task1: `
+// TEST: Opdracht 1 - Cryptogram
+console.log('=== TESTING TASK 1 ===');
+
+// Inject antwoord
+const input1 = document.getElementById('task1-answer');
+if (input1) {
+    input1.value = 'ga verder naar de rode kluis';
+    input1.dispatchEvent(new Event('input', { bubbles: true }));
+    console.log('✓ Antwoord ingevoerd: "ga verder naar de rode kluis"');
+    
+    // Trigger check
+    setTimeout(() => {
+        const btn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('CONTROLEER'));
+        if (btn) {
+            btn.click();
+            console.log('✓ CONTROLEER knop geklikt');
+        }
+    }, 100);
+} else {
+    console.log('✗ Invoerveld niet gevonden. Zorg dat je op Opdracht 1 bent.');
+}
+            `,
+            task2: `
+// TEST: Opdracht 2 - Logische Puzzel
+console.log('=== TESTING TASK 2 ===');
+
+// Set correct solution
+const selections = {
+    'piet-time': '18:00',
+    'piet-delivery': 'Chocolade',
+    'noor-time': '18:30',
+    'noor-delivery': 'Boek',
+    'klaas-time': '19:00',
+    'klaas-delivery': 'Mandarijn',
+    'mina-time': '19:30',
+    'mina-delivery': 'Speculaas'
+};
+
+Object.entries(selections).forEach(([id, value]) => {
+    const element = document.getElementById(id);
+    if (element) {
+        element.value = value;
+        element.dispatchEvent(new Event('change', { bubbles: true }));
+        console.log(\`✓ Set \${id} = \${value}\`);
+    }
+});
+
+// Wait and click verify
+setTimeout(() => {
+    const btn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('CONTROLEER'));
+    if (btn) {
+        btn.click();
+        console.log('✓ CONTROLEER knop geklikt');
+    }
+}, 200);
+            `,
+            task3: `
+// TEST: Opdracht 3 - Kluis Code
+console.log('=== TESTING TASK 3 ===');
+
+// Inject kluis code 2479
+const digits = document.querySelectorAll('.vault-digit');
+if (digits.length === 4) {
+    ['2', '4', '7', '9'].forEach((digit, index) => {
+        digits[index].textContent = digit;
+        digits[index].setAttribute('data-value', digit);
+        console.log(\`✓ Digit \${index + 1} = \${digit}\`);
+    });
+    
+    // Click unlock button
+    setTimeout(() => {
+        const btn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('OPENEN'));
+        if (btn) {
+            btn.click();
+            console.log('✓ KLUIS OPENEN knop geklikt');
+        }
+    }, 100);
+} else {
+    console.log('✗ Kluisveld niet gevonden. Zorg dat je op Opdracht 3 bent.');
+}
+            `,
+            reset: `
+// RESET: Wis localStorage en herlaad
+console.log('=== RESET SPEL ===');
+localStorage.clear();
+console.log('✓ localStorage gewist');
+location.reload();
+console.log('✓ Pagina herladen...');
+            `
+        };
+
+        function copyScript(type) {
+            const script = scripts[type];
+            navigator.clipboard.writeText(script).then(() => {
+                updateStatus(\`✓ \${type.toUpperCase()} script gekopieerd naar clipboard!\`, 'success');
+            });
+        }
+
+        function openGame() {
+            window.open('index.html', 'SinterklaasGame');
+        }
+
+        function updateStatus(msg, cls = '') {
+            const el = document.getElementById('status');
+            el.textContent = msg;
+            if (cls) el.className = cls;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+🎮 SINTERKLAAS ESCAPE ROOM - SNELLE START GIDS
+===============================================
+
+JE HEBT 3 OPTIES OM TE TESTEN:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ OPTIE 1: SIMPEL DOORSPELEN (10 minuten)
+
+Stap 1: Open browser
+  → Ga naar: c:\Users\CedricVANASCH\Documents\sinterklaas\index.html
+  → (Of: Dubbelklik op index.html)
+
+Stap 2: Doorloop het hele spel
+  → Lees alle teksten
+  → Test beide speler-rollen
+  → Los alle puzzels op
+  → Zie het finale-scherm
+
+Antwoorden:
+  Task 1: "ga verder naar de rode kluis"
+  Task 2: Piet 18:00 Chocolade, Noor 18:30 Boek, etc.
+  Task 3: 2479
+
+Klaar! ✓
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ OPTIE 2: INTERACTIEVE TEST GIDS (15 minuten)
+
+Stap 1: Open test gids
+  → Open: TEST-GUIDE.html in je browser
+  → (Zit in dezelfde map als index.html)
+
+Stap 2: Volg stap-voor-stap instructies
+  → Klik op "📋 Handmatig Testen" tab
+  → Volg elk scherm en controleer wat je ziet
+  → Kruisje de checklist af
+
+Voordeel: Gestructureerd, voorkomen je niets vergeet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ OPTIE 3: PRINT CHECKLIST (5-10 minuten)
+
+Stap 1: Print de checklist
+  → Open: CHECKLIST.txt
+  → Print het (Ctrl+P)
+  → Pak een pen
+
+Stap 2: Vink af terwijl je test
+  → Open index.html
+  → Vink af wat je controleert
+  → Zorg dat alles aangevinkt is
+
+Voordeel: Simpel, offline, geen omleidingen
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 BELANGRIJK TE CONTROLEREN:
+
+Voortgangsbalk
+  ✓ Start (5%)
+  ✓ Briefing
+  ✓ Opdracht 1 (Bezig)
+  ✓ Opdracht 2 (Bezig)
+  ✓ Opdracht 3
+  ✓ Voltooid (100%)
+
+Speler A/B Scheiding
+  ✓ Speler A ziet cryptogram
+  ✓ Speler B ziet sleutel
+  ✓ Geen overlap!
+
+Puzzel Validatie
+  ✓ Fout antwoord → Foutmelding
+  ✓ Juist antwoord → Succes + doorgang
+  ✓ localStorage werkt (voortgang opgeslagen)
+
+Design
+  ✓ Zegel animatie smooth
+  ✓ Teksten leesbaar
+  ✓ Kleuren professioneel (donker + rood)
+  ✓ Geen kinderachtige emoji's
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 UITGEBREIDE INFO:
+
+README.md         ← Volledig project overzicht
+TEST-GUIDE.html   ← Interactieve test gids (open in browser!)
+CHECKLIST.txt     ← Printen en afvinken
+
+Verificatie scripts:
+  python verify_puzzle.py           # Puzzel-verificatie
+  python verify_cipher_vault.py    # Cipher & kluis
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 AANPASSING VOOR JE OUDERS:
+
+Verstopplaats wijzigen:
+  1. Open: script.js
+  2. Zoek regel 2: const FINAL_LOCATION = "..."
+  3. Verander naar jouw keuze
+  4. Voorbeeld: "Achter de lampenkap"
+
+Teksten wijzigen:
+  1. Open: index.html
+  2. Zoek de tekst die je wilt wijzigen
+  3. Zet tussen de HTML tags
+  4. Speel spel opnieuw (F5)
+
+Kleuren wijzigen:
+  1. Open: styles.css
+  2. Zoek #dc143c of #0f3460
+  3. Verander de kleurcodes
+  4. Speel spel opnieuw (F5)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ TIPS:
+
+1. Test op DESKTOP en MOBIEL (klik F12 → Toggle Device)
+2. Test beide browsers (Chrome, Firefox)
+3. Test offline mode (Dev Tools → Network → Offline)
+4. Test "Spel opnieuw starten" knop (moet localStorage wissen)
+5. Zorg dat GEEN JavaScript errors in console (F12)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎊 VOLGENDE STAP:
+
+Alles werkend?
+
+  ✓ Upload naar GitHub Pages (zie README.md "GitHub Pages" sectie)
+  ✓ Stuur link naar je ouders
+  ✓ Zet fysieke Sinterklaasbrief op verstopplaats
+  ✓ Laat ze het spel spelen!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Vragen? Alles is gedocumenteerd in README.md!
+
+Veel plezier! 🎄🎁
