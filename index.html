@@ -2,19 +2,24 @@
 <html>
 <head>
 <style>
-body { background: #333; color: white; font-family: Arial; margin: 0; padding: 0; padding-top: 80px; min-height: 100vh; }
-.container { padding: 20px; min-height: 100vh; display: block; }
-.screen { display: none; }
-.screen.active { display: block !important; }
-h1 { color: #cc0000; font-size: 2.5em; margin-top: 0; }
-button { background: #cc0000; color: white; border: none; padding: 15px 20px; font-size: 1.1em; cursor: pointer; margin: 10px 0; width: 100%; border-radius: 3px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; }
+body { background: #2a2a3e; color: #ddd; font-family: Arial, sans-serif; padding: 0; margin: 0; padding-top: 80px; min-height: 100vh; }
+.progress-bar { position: fixed; top: 0; left: 0; right: 0; width: 100%; height: 60px; background: #222; border-bottom: 3px solid #cc0000; padding: 10px 20px; z-index: 9999; display: flex; align-items: center; color: #ccc; font-size: 14px; }
+.container { max-width: 100%; width: 100%; margin: 0; padding: 20px; min-height: 100vh; display: block; }
+.screen { display: none !important; }
+.screen.active { display: block !important; visibility: visible !important; opacity: 1 !important; }
+h1 { color: #cc0000; font-size: 2em; margin: 20px 0 10px 0; text-align: center; }
+p { font-size: 1em; line-height: 1.6; margin: 15px 0; color: #ddd; }
+strong { color: #ff9999; }
+button { background: #cc0000; color: white; border: none; padding: 15px; font-size: 1em; cursor: pointer; margin: 10px auto; width: 95%; max-width: 400px; display: block; border-radius: 3px; font-weight: bold; }
 button:hover { background: #990000; }
-input { padding: 8px; width: 100%; margin: 10px 0; font-size: 14px; }
-p { font-size: 1.1em; }
+input { padding: 10px; width: 95%; max-width: 400px; margin: 10px auto; display: block; font-size: 1em; background: #3a3a4e; color: white; border: 1px solid #666; }
+input:focus { outline: none; border-color: #cc0000; }
 </style>
 </head>
 <body>
-<div style="position:fixed;top:0;left:0;right:0;background:#222;padding:5px;border-bottom:2px solid red;z-index:999;">Progress</div>
+<div class="progress-bar">Progress</div>
 <div class="container">
 <div id="screen-intro" class="screen active">
 <h1>DOSSIER 06/12</h1>
